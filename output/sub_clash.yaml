@@ -1,0 +1,43 @@
+# alvin-sub 自动生成 — Clash.Meta / mihomo 订阅
+# 数据来源: Alvin9999 高内核版 (各工具 ip_Update 端点聚合)
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+unified-delay: true
+dns:
+  enable: true
+  listen: ":53"
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver: [223.5.5.5, 8.8.8.8]
+  nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  fallback: [https://1.0.0.1/dns-query, tls://dns.google]
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr: [240.0.0.0/4]
+proxy-providers:
+  nodes:
+    type: inline
+    payload: [{"name": "hysteria2-2001:bc8:32d7:17b::10", "type": "hysteria2", "server": "2001:bc8:32d7:17b::10", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::11", "type": "hysteria2", "server": "2001:bc8:32d7:17b::11", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::13", "type": "hysteria2", "server": "2001:bc8:32d7:17b::13", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::15", "type": "hysteria2", "server": "2001:bc8:32d7:17b::15", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::16", "type": "hysteria2", "server": "2001:bc8:32d7:17b::16", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::4", "type": "hysteria2", "server": "2001:bc8:32d7:17b::4", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::6", "type": "hysteria2", "server": "2001:bc8:32d7:17b::6", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::7", "type": "hysteria2", "server": "2001:bc8:32d7:17b::7", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}, {"name": "hysteria2-2001:bc8:32d7:17b::8", "type": "hysteria2", "server": "2001:bc8:32d7:17b::8", "port": 22000, "password": "dongtaiwang.com", "sni": "www.microsoft.com", "skip-cert-verify": true}]
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    use: [nodes]
+    proxies: [♻️ 自动选择, DIRECT]
+  - name: ♻️ 自动选择
+    type: url-test
+    use: [nodes]
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+rules:
+  - GEOIP,LAN,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,🚀 节点选择

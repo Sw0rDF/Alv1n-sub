@@ -1,0 +1,86 @@
+name: Update subscription
+
+on:
+  schedule:
+    - cron: "0 0 */10 * *" # 每 10 天 UTC 0 点跑一次
+  workflow_dispatch: # 支持手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sub
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装依赖 (7z)
+        run: sudo apt-get update && sudo apt-get install -y p7zip-full
+
+      - name: 从 GitLab wiki 发现最新 Chrome158 版本
+        id: ver
+        run: |
+          set -e
+          WIKI_URL="https://gitlab.com/api/v4/projects/zhifan999%2Ffq/wikis/%E9%AB%98%E5%86%85%E6%A0%B8%E7%89%88"
+          CONTENT=$(curl -sL --max-time 40 "$WIKI_URL")
+          FILE=$(echo "$CONTENT" | grep -oE "Chrome158_AllNew_[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.7z" | head -1)
+          if [ -z "$FILE" ]; then
+            echo "未能从 wiki 解析出最新文件名" >&2
+            exit 1
+          fi
+          DATE=$(echo "$FILE" | grep -oE "[0-9]{4}\.[0-9]{2}\.[0-9]{2}")
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          echo "最新版本: $FILE"
+
+      - name: 下载 7z (多镜像容错) 并校验 SHA512
+        run: |
+          set -e
+          FILE="${{ steps.ver.outputs.file }}"
+          MIRRORS=(
+            "https://download.979862.xyz/$FILE"
+            "https://download.840899.xyz/$FILE"
+            "https://download.186408.xyz/$FILE"
+          )
+          WIKI_URL="https://gitlab.com/api/v4/projects/zhifan999%2Ffq/wikis/%E9%AB%98%E5%86%85%E6%A0%B8%E7%89%88"
+          CONTENT=$(curl -sL --max-time 40 "$WIKI_URL")
+          EXPECTED=$(echo "$CONTENT" | grep -A1 "$FILE" | grep -oE "^[0-9a-f]{128}$" | head -1 || true)
+          OK=0
+          for url in "${MIRRORS[@]}"; do
+            echo "尝试下载: $url"
+            if curl -fL --max-time 600 --retry 2 -o pkg.7z "$url"; then
+              if [ -n "$EXPECTED" ]; then
+                ACTUAL=$(sha512sum pkg.7z | awk '{print $1}')
+                if [ "$ACTUAL" = "$EXPECTED" ]; then
+                  echo "SHA512 校验通过"; OK=1; break
+                else
+                  echo "SHA512 不匹配，换下一个镜像"
+                fi
+              else
+                echo "无校验值，跳过校验"; OK=1; break
+              fi
+            fi
+          done
+          [ "$OK" = "1" ] || { echo "所有镜像下载/校验失败" >&2; exit 1; }
+
+      - name: 生成订阅
+        run: |
+          python3 scripts/build.py --7z pkg.7z --out output
+          ls -la output
+
+      - name: 有变化才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add output/
+          if git diff --cached --quiet; then
+            echo "订阅无变化，跳过提交"
+          else
+            git commit -m "chore: update subscription (${{ steps.ver.outputs.date }}) [skip ci]"
+            git push
+          fi

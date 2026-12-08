@@ -1,0 +1,10 @@
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::10]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::10
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::11]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::11
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::13]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::13
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::15]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::15
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::16]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::16
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::4]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::4
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::6
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::7]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::7
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::8]:22000?sni=www.microsoft.com&insecure=1#hysteria2-2001:bc8:32d7:17b::8
+naive+https://dongtaiwang.com:dongtaiwang.com@fan.193919.xyz:33556#naive-fan.193919.xyz
