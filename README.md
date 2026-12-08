@@ -1,6 +1,6 @@
 # Alv1n-sub
 
-自动从 **Alvin9999 高内核版** 抓取节点，**按客户端生成专属订阅**。每 10 天由 GitHub Actions 自动更新一次。
+自动抓取节点，**按客户端生成专属订阅**。每 10 天由 GitHub Actions 自动更新一次。
 
 ## 📡 订阅地址（按客户端选一个）
 
@@ -59,8 +59,6 @@ https://raw.githubusercontent.com/Sw0rDF/Alv1n-sub/main/output/sub_all.txt
   → 按客户端生成专属订阅(只含该客户端支持的协议)
   → 有变化才 commit
 ```
-
-数据来源：[Alvin9999 高内核版](https://gitlab.com/zhifan999/fq/-/wikis/高内核版)
 
 ## ⚠️ 注意
 
