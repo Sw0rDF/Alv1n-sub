@@ -39,7 +39,7 @@ https://raw.githubusercontent.com/Sw0rDF/Alv1n-sub/main/output/sub_all.txt
 
 ## 📦 节点来源
 
-扫描 Alvin9999 高内核版压缩包里 **9 个工具的 `ip_Update/*.bat` 端点**，聚合全部节点：
+扫描压缩包里 **9 个工具的 `ip_Update/*.bat` 端点**，聚合全部节点：
 
 | 协议 | 数量 | 进入哪些订阅 |
 |---|---|---|
@@ -63,7 +63,7 @@ https://raw.githubusercontent.com/Sw0rDF/Alv1n-sub/main/output/sub_all.txt
 ## ⚠️ 注意
 
 - hysteria2 节点多为 **IPv6**，需本地网络有 IPv6 才能连。
-- Alvin9999 是公益节点，**随时可能失效**，本仓库只保证"自动抓取更新"，不保证节点可用。
+- 公益节点，**随时可能失效**，本仓库只保证"自动抓取更新"，不保证节点可用。
 
 ## 🔧 手动触发
 
